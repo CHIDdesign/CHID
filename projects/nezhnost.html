@@ -5,16 +5,247 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Nezhnost | CHID</title>
-    
-    <!-- [최적화 적용] 가장 먼저 보이는 메인 이미지를 1순위로 로딩 -->
-    <link rel="preload" as="image" href="/img/projects/project img/placeholder.webp">
+    <meta name="description" content="홍익대학교 산업디자인학과 팀 프로젝트(2024.03–2024.06). 이소연 박사님 인터뷰를 바탕으로 무중력 우주 정거장(ISS)을 위해 설계한 데일리 레저 스피커 Nezhnost. 1:1 실물 목업 제작 및 시각화 — 최은준 Eun Jun Choi (CHID).">
+    <link rel="canonical" href="https://chid.kr/projects/nezhnost">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://chid.kr/projects/nezhnost">
+    <meta property="og:title" content="Nezhnost ISS 데일리 레저 스피커 · Product Design 2024 | 최은준 Eun Jun Choi">
+    <meta property="og:description" content="민간 상업 우주 시대의 우주 비행사 일상과 여가를 위한 ISS 데일리 레저 스피커 Nezhnost. 이소연 박사님 인터뷰 기반 UX 리서치 및 1:1 실물 프로토타입.">
+    <meta property="og:image" content="https://chid.kr/img/projects/Thumbnail/project_1.webp">
 
     <link rel="icon" href="/img/main/favicon.webp" type="image/webp">
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard-dynamic-subset.css" />
-    <link rel="stylesheet" href="https://cdn.knightlab.com/libs/juxtapose/latest/css/juxtapose.css">
-    
     <link rel="stylesheet" href="/static/css/global.css">
     <link rel="stylesheet" href="/static/css/project-base.css">
+    <style>
+        /* ===== 1. Theme Tokens (Dark Baseline + Single Accent) ===== */
+        :root {
+            --bg-color: #000000;
+            --summary-tint: 10%;
+            --text-main: #ffffff;
+            --text-sub: #A3A3A3;
+            --border-color: rgba(255, 255, 255, 0.14);
+            --point-color: #F45333;
+            --line-color: rgba(255, 255, 255, 0.28);
+
+            --fw-semibold: 500;
+            --fw-regular: 300;
+            --fw-light: 200;
+            --fw-extralight: 100;
+
+            --header-bg: rgba(0, 0, 0, 0.92);
+            --header-border: 1px solid rgba(255, 255, 255, 0.1);
+            --logo-filter: invert(1) brightness(1.2);
+            --nav-opacity: 0.7;
+
+            --back-btn-bg: rgba(18, 18, 18, 0.65);
+            --back-btn-border: rgba(255, 255, 255, 0.85);
+            --back-btn-hover-bg: rgba(18, 18, 18, 0.9);
+            --back-btn-hover-border: #ffffff;
+
+            --hero-bg: #000000;
+            --body-en-color: #e0e0e0;
+            --center-sub-heading-color: #e0e0e0;
+            --quote-mark-color: #666666;
+        }
+
+        .back-btn { color: #ffffff; }
+
+        /* ===== 2. Editorial Dividers & Transitions (KUNST / SNAKED Pattern) ===== */
+        .vertical-line { width: 1px; height: 60px; background-color: var(--line-color); margin: 0 auto 20px; }
+        .horizontal-line { width: 100%; max-width: 400px; height: 1px; background-color: var(--line-color); margin: 0 auto 80px; }
+        .source-note { margin-top: 16px; font-size: 12px; line-height: 1.6; color: var(--text-sub); opacity: 0.75; word-break: keep-all; }
+
+        .light-band {
+            --text-main: #1B1B1B;
+            --text-sub: #666666;
+            --body-en-color: #333333;
+            --border-color: #E5E5E5;
+            --line-color: rgba(0, 0, 0, 0.16);
+            --quote-mark-color: #999999;
+
+            width: 100%;
+            color: var(--text-main);
+            background: linear-gradient(
+                to bottom,
+                #000000 0%,
+                #1c1c1c 36px,
+                #787878 82px,
+                #d8d8d8 124px,
+                #FFFFFF 160px,
+                #FFFFFF calc(100% - 160px),
+                #d8d8d8 calc(100% - 124px),
+                #787878 calc(100% - 82px),
+                #1c1c1c calc(100% - 36px),
+                #000000 100%
+            );
+            padding-block: 210px 210px;
+            margin: 40px 0;
+        }
+
+        /* ===== 3. Borderless Matte Media Slots (Pending Product Renders) ===== */
+        .media-slot {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background-color: #0B0B0B;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 24px;
+        }
+        .media-slot.hero-slot { aspect-ratio: 21 / 9; }
+        .media-slot.narrow { max-width: 1000px; margin: 0 auto; }
+        .light-band .media-slot { background-color: #F4F4F4; }
+        .media-slot-caption {
+            font-size: 12px;
+            color: var(--text-sub);
+            opacity: 0.55;
+            letter-spacing: 0.03em;
+            line-height: 1.6;
+        }
+
+        /* ===== 4. Open Typographic Stats & Spec Columns (No Boxes) ===== */
+        .stats-text-container {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto 100px;
+            padding: 0 40px;
+            gap: 48px;
+        }
+        .stats-text-item { text-align: left; min-inline-size: 0; }
+        .stats-title {
+            font-size: clamp(26px, 3vw, 40px);
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.15;
+            margin-bottom: 10px;
+            letter-spacing: -0.02em;
+            word-break: keep-all;
+        }
+        .stats-sub { font-size: 15px; color: var(--text-sub); font-weight: var(--fw-regular); line-height: 1.6; margin-bottom: 10px; }
+        .stats-source { font-size: 12px; color: var(--text-sub); opacity: 0.7; font-weight: var(--fw-light); line-height: 1.5; }
+
+        /* ===== 5. Borderless White Interview Spread (Dr. Yi So-yeon) ===== */
+        .interview-spread {
+            display: grid;
+            grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+            gap: 72px;
+            align-items: center;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto 90px;
+            padding: 0 40px;
+        }
+        .interview-portrait img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .interview-quote { min-inline-size: 0; }
+        .interview-kicker {
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--text-sub);
+            margin-bottom: 24px;
+        }
+        .interview-quote-kr {
+            font-size: clamp(24px, 2.7vw, 36px);
+            font-weight: 600;
+            line-height: 1.5;
+            letter-spacing: -0.02em;
+            color: #1B1B1B;
+            word-break: keep-all;
+            margin-bottom: 20px;
+        }
+        .interview-quote-en {
+            font-size: clamp(15px, 1.3vw, 18px);
+            font-weight: 300;
+            line-height: 1.65;
+            color: #444444;
+            margin-bottom: 24px;
+        }
+        .interview-byline {
+            font-size: 14px;
+            color: #666666;
+            line-height: 1.6;
+        }
+
+        /* ===== 6. KUNST Signature Typographic Breaks ===== */
+        .definition-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            max-width: 1400px;
+            width: 100%;
+            margin: 120px auto;
+            padding: 0 40px;
+            gap: 80px;
+        }
+        .def-left, .def-right { text-align: left; display: flex; flex-direction: column; justify-content: center; }
+        .def-lang { font-size: 16px; font-weight: var(--fw-light); color: var(--text-sub); margin-bottom: 8px; display: block; }
+        .def-title { font-size: clamp(54px, 6.5vw, 110px); font-weight: var(--fw-extralight); color: var(--text-main); line-height: 1; margin: 0; letter-spacing: -0.02em; }
+        .def-meaning { font-size: clamp(20px, 2.4vw, 34px); font-weight: 600; color: var(--point-color); margin: 14px 0 0; line-height: 1.1; letter-spacing: -0.02em; }
+        .def-divider { width: 1px; height: 140px; background-color: var(--line-color); }
+        .slogan-sub { font-size: clamp(18px, 2.2vw, 28px); font-weight: var(--fw-light); color: var(--text-main); margin: 0 0 10px; line-height: 1.2; }
+        .slogan-main { font-size: clamp(36px, 5vw, 84px); font-weight: 700; color: var(--point-color); font-style: italic; line-height: 1.05; margin: 0; letter-spacing: -0.02em; }
+
+        .mission-section { text-align: center; width: 100%; max-width: 1200px; margin: 140px auto; padding: 0 40px; }
+        .mission-text-en { font-size: clamp(22px, 3.2vw, 42px); font-weight: var(--fw-light); color: var(--text-main); line-height: 1.4; margin: 0; letter-spacing: -0.02em; }
+        .mission-text-kr { font-size: 15px; color: var(--text-sub); font-weight: var(--fw-light); margin-top: 32px; line-height: 1.7; word-break: keep-all; }
+
+        .pull-quote-kr {
+            font-size: 15px;
+            color: var(--text-main);
+            font-weight: var(--fw-regular);
+            line-height: 1.75;
+            margin-top: 24px;
+            word-break: keep-all;
+        }
+        .pull-quote-by { display: block; margin-top: 6px; font-size: 13px; color: var(--text-sub); font-weight: var(--fw-light); }
+
+        /* ===== 7. Responsive ===== */
+        @media (max-width: 900px) {
+            .interview-spread { grid-template-columns: 1fr; gap: 40px; margin-bottom: 60px; }
+            .interview-portrait { max-width: 360px; }
+            .stats-text-container { grid-template-columns: 1fr; gap: 36px; margin-bottom: 70px; }
+            .definition-section { flex-direction: column; gap: 40px; margin: 80px auto; text-align: center; }
+            .def-left, .def-right { text-align: center; align-items: center; }
+            .def-divider { width: 60px; height: 1px; }
+        }
+
+        @media (max-width: 768px) {
+            .vertical-line { height: 40px; }
+            .horizontal-line { max-width: 200px; margin-bottom: 50px; }
+            .light-band {
+                padding-block: 140px 140px;
+                background: linear-gradient(
+                    to bottom,
+                    #000000 0%,
+                    #1c1c1c 24px,
+                    #787878 56px,
+                    #d8d8d8 84px,
+                    #FFFFFF 110px,
+                    #FFFFFF calc(100% - 110px),
+                    #d8d8d8 calc(100% - 84px),
+                    #787878 calc(100% - 56px),
+                    #1c1c1c calc(100% - 24px),
+                    #000000 100%
+                );
+            }
+            .interview-spread,
+            .stats-text-container,
+            .definition-section,
+            .mission-section { padding: 0 20px; }
+            .media-slot.hero-slot { aspect-ratio: 4 / 3; padding-top: 80px; }
+            .mission-section { margin: 90px auto; }
+        }
+    </style>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "최은준 Eun Jun Choi", "item": "https://chid.kr/"}, {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://chid.kr/projects"}, {"@type": "ListItem", "position": 3, "name": "Nezhnost", "item": "https://chid.kr/projects/nezhnost"}]}</script>
 </head>
 <body>
     <script src="/static/js/loader.js"></script>
@@ -42,7 +273,10 @@
         </div>
 
         <section class="hero-section">
-            <img src="/img/projects/project img/placeholder.webp" alt="Hero Image" class="hero-image">
+            <!-- Replace with: <img src="/img/projects/project img/1. Nezhnost/nezhnost 1.webp" alt="Nezhnost ISS 데일리 레저 스피커" class="hero-image"> -->
+            <div class="media-slot hero-slot">
+                <p class="media-slot-caption">nezhnost 1.webp — Orbital Hero Render</p>
+            </div>
         </section>
 
         <section class="project-header">
@@ -50,79 +284,476 @@
                 <h1>Nezhnost</h1>
             </div>
             <div class="project-specs">
-                [Client/Affiliation]<br>
-                Product Design<br>
+                Hongik University<br>
+                Daily Leisure Speaker for the ISS<br>
                 2024
             </div>
         </section>
 
         <section class="project-facts">
-            <div class="fact"><p class="fact-label">Type</p><p class="fact-value">[Personal / Client / Competition]</p></div>
-            <div class="fact"><p class="fact-label">Client</p><p class="fact-value">[Client or Award]</p></div>
-            <div class="fact"><p class="fact-label">Period</p><p class="fact-value">[YYYY.MM – YYYY.MM]</p></div>
-            <div class="fact"><p class="fact-label">My Role</p><p class="fact-value">[Role]</p></div>
-            <div class="fact"><p class="fact-label">Team</p><p class="fact-value">[Solo / N people]</p></div>
-            <div class="fact"><p class="fact-label">Output</p><p class="fact-value">[Prototype, award, ...]</p></div>
+            <div class="fact"><p class="fact-label">Type</p><p class="fact-value">Academic · Team project</p></div>
+            <div class="fact"><p class="fact-label">Affiliation</p><p class="fact-value">Hongik Univ. ID<br>Product Form-Factor Studio</p></div>
+            <div class="fact"><p class="fact-label">Period</p><p class="fact-value">2024.03 – 2024.06</p></div>
+            <div class="fact"><p class="fact-label">My Role</p><p class="fact-value">1:1 Prototype · Photography<br>Visualizing</p></div>
+            <div class="fact"><p class="fact-label">Team</p><p class="fact-value">3 people<br>양진우 · 이재윤 · 최은준</p></div>
+            <div class="fact"><p class="fact-label">Output</p><p class="fact-value">Korea Design Exhibition Entry<br>Top Sophomore Studio Project</p></div>
         </section>
 
         <section class="summary">
             <div class="summary-grid">
-                <div class="summary-item"><p class="summary-label">Problem</p><p class="summary-en">[What situation or brief started the project]</p><p class="summary-ko">민간 상업화를 목표로 우주 산업은 발전해나가고 있지만, 우주 비행사들의 여가 및 오락을 위한 제품은 없습니다.</p></div>
-                <div class="summary-item"><p class="summary-label">My Role</p><p class="summary-en">[Team size and exactly what you did]</p><p class="summary-ko">프로토타이핑과 비주얼라이징을 맡았습니다.</p></div>
-                <div class="summary-item"><p class="summary-label">Process</p><p class="summary-en">[What you did and how]</p><p class="summary-ko">이소연 박사님과의 인터뷰를 통해 파악한 유저 니즈를 바탕으로, 우주 정거장이란 특수 환경에 맞는 폼펙터의 데일리 라이프용 스피커를 디자인했습니다.</p></div>
-                <div class="summary-item"><p class="summary-label">Result</p><p class="summary-en">[What changed: award, adoption, feedback]</p><p class="summary-ko">대한민국 디자인전람회 출품 및 동학년 과제 수석</p></div>
+                <div class="summary-item"><p class="summary-label">Problem</p><p class="summary-en">The space industry is expanding toward commercial spaceflight, yet almost no products address astronauts' everyday leisure. Earth-built speakers ignore zero gravity, 3D disorientation, and station safety.</p><p class="summary-ko">민간 상업화를 목표로 우주 산업은 발전해나가고 있지만, 우주 비행사들의 여가 및 오락을 위한 제품은 없습니다.</p></div>
+                <div class="summary-item"><p class="summary-label">My Role</p><p class="summary-en">In a three-person team, two teammates handled form sketching and 3D modeling. I produced the full-scale 1:1 non-working prototype (CAD modification and splitting for 3D printing, post-processing, painting, and photography) and created all presentation visuals.</p><p class="summary-ko">3인 팀에서 두 팀원이 형태 스케치와 3D 모델링을 맡았고, 본인은 3D 프린팅용 모델 수정·분할, 출력, 후가공, 도색, 촬영 등 1:1 실물 목업 제작과 전체 발표·시각 자료를 담당했습니다.</p></div>
+                <div class="summary-item"><p class="summary-label">Process</p><p class="summary-en">Through a direct interview with Dr. Yi So-yeon, South Korea's first astronaut, we grounded the design in orbital realities—zero-weight mass hazards, alarm audibility, outgassing, and mechanical backup switches.</p><p class="summary-ko">이소연 박사님과의 인터뷰를 통해 파악한 유저 니즈를 바탕으로, 우주 정거장이란 특수 환경에 맞는 폼펙터의 데일리 라이프용 스피커를 디자인했습니다.</p></div>
+                <div class="summary-item"><p class="summary-label">Result</p><p class="summary-en">We completed the Nezhnost design, a 1:1 physical prototype, and full visualization. The project was submitted to the Korea Design Exhibition and placed first in our sophomore studio cohort.</p><p class="summary-ko">대한민국 디자인전람회 출품 및 동학년 과제 수석</p></div>
             </div>
         </section>
 
-        <!-- Content blocks: copy any block from /projects/blocks (media, split, text-block, text-split, title-block, ...) -->
-
-        <div class="media">
-            <video class="locked-video" muted loop playsinline preload="none">
-                <source src="/img/projects/project img/placeholder.mp4" type="video/mp4">
-            </video>
-        </div>
-
         <div class="text-block">
             <p class="lead">
-                [Project Summary Sentence]
+                Nezhnost is a daily leisure speaker designed for microgravity aboard the ISS.
             </p>
             <p class="body-en">
-                English description goes here.<br>
-                Describe the project overview and goals.
+                Based on a direct interview with astronaut Dr. Yi So-yeon, it replaces tabletop gravity assumptions with a circular aluminum ring, a titanium carabiner latch, tactile physical buttons, and a 360° curved display.
             </p>
             <p class="body-kr">
-                국문 설명이 들어가는 곳입니다.<br>
-                프로젝트의 개요와 목표를 서술하세요.
+                이소연 박사님과의 직접 인터뷰에서 출발해 중력·탁상 거치·고정 방향을 전제한 지구용 스피커에서 벗어나, 우주 정거장의 물리·안전·UX 조건에 맞춘 원형 링 스피커를 제안합니다.
+            </p>
+        </div>
+
+        <section class="title-block">
+            <div class="vertical-line"></div>
+            <div class="label">Background.</div>
+            <div class="horizontal-line"></div>
+            <h2 class="quote">
+                <span class="quote-mark">“</span>Music is needed everywhere.<br>
+                Even 408 km above <span class="accent">Earth.</span><span class="quote-mark">”</span>
+            </h2>
+        </section>
+
+        <div class="text-narrow">
+            <p class="body-en">
+                Haven't you ever listened to songs about space? Space often feels romantic, which is why lyrics invoke it so often. Yet even at 408 km altitude and 28,000 km/h, do products actually exist for listening to music there?
+            </p>
+            <p class="body-kr">
+                우주와 관련된 노래들을 한번쯤 들어보지 않으셨나요? “우주”란 공간은 인간에게 낭만적으로 다가오기에 노래 가사의 소재로 자주 쓰입니다. 그런데 정작 고도 408km, 시속 28,000km로 날아가는 우주에서 음악을 듣기 위한 제품은 존재할까요?
             </p>
         </div>
 
         <div class="media">
-            <img src="/img/projects/project img/placeholder.webp" alt="Detail" loading="lazy">
+            <!-- Replace with: <img src="/img/projects/project img/1. Nezhnost/nezhnost 2.webp" alt="EVA 우주 비행사와 무중력 공간의 Nezhnost" loading="lazy"> -->
+            <div class="media-slot">
+                <p class="media-slot-caption">nezhnost 2.webp — EVA Astronaut &amp; Nezhnost in Orbit</p>
+            </div>
         </div>
 
-        <div class="credit-section">
+        <div class="text-split">
+            <div class="text-split-title">
+                <h2 class="heading">Commercial Space<br>Grows Fast</h2>
+                <div class="sub-heading">커지는 우주 산업, 비어 있는 일상</div>
+            </div>
+            <div class="text-block">
+                <p class="body-en">
+                    Private launch providers have shifted spaceflight from government-dominated missions toward commercial travel. As stays lengthen and civilians enter orbit, life in space needs everyday cultural products rather than survival hardware alone.
+                </p>
+                <p class="body-kr">
+                    민간 기업들의 발사체 성공과 함께 우주 산업은 빠르게 상업화로 나아가고 있습니다. 하지만 정작 우주에 머무는 사람들이 일상을 누리기 위한 여가·문화 제품은 여전히 비어 있습니다.
+                </p>
+            </div>
+        </div>
+
+        <div class="stats-text-container">
+            <div class="stats-text-item">
+                <h3 class="stats-title">1957 → 2008</h3>
+                <p class="stats-sub">Sputnik 1 to SpaceX Falcon 1<br>정부 주도 우주 시대의 전환점</p>
+                <p class="stats-source">Government-Dominated Space Era</p>
+            </div>
+            <div class="stats-text-item">
+                <h3 class="stats-title">$261B → $440B</h3>
+                <p class="stats-sub">Commercial market expansion<br>2010년에서 2020년까지의 시장 성장</p>
+                <p class="stats-source">Commercialized Space Era (2010–2020)</p>
+            </div>
+            <div class="stats-text-item">
+                <h3 class="stats-title"><span class="accent">$1 Trillion</span></h3>
+                <p class="stats-sub">Projected space economy by 2040<br>2040년 예상 글로벌 우주 산업 규모</p>
+                <p class="stats-source">Source: 2022 Nova Space Inc.</p>
+            </div>
+        </div>
+
+        <div class="text-split">
+            <div class="text-split-title">
+                <h2 class="heading">Music as<br><span class="accent">Mental Support</span></h2>
+                <div class="sub-heading">우주 비행사의 심리와 음악</div>
+            </div>
+            <div class="text-block">
+                <p class="body-en">
+                    Inside the isolated, high-stress ISS, music relieves tension, separates work from rest, connects astronauts with Earth, and bridges multinational crews. Within NASA's Personal Preference Kit (PPK), capped at 1.5 lb and 20 items, iPods and MP3 players became daily essentials as Crew Personal Items.
+                </p>
+                <p class="body-kr">
+                    고립되고 긴장도가 높은 우주 정거장에서 음악은 휴식을 돕고, 문화적 유대감을 만들며, 업무 효율까지 지탱하는 심리적 버팀목입니다. 무게 1.5파운드, 품목 20개 이내로 엄격히 제한되는 NASA 개인 소지품 키트(PPK) 속에서도 아이팟과 MP3 플레이어가 일상화된 이유입니다.
+                </p>
+                <p class="source-note">Source: NASA Personal Preference Kit (PPK) · Scienceline (2008)</p>
+            </div>
+        </div>
+
+        <div class="media">
+            <!-- Replace with: <img src="/img/projects/project img/1. Nezhnost/nezhnost 3.webp" alt="우주 산업 성장 지표 및 NASA PPK 아카이브" class="narrow" loading="lazy"> -->
+            <div class="media-slot narrow">
+                <p class="media-slot-caption">nezhnost 3.webp — Space Economy Trajectory &amp; NASA PPK</p>
+            </div>
+        </div>
+
+        <!-- ===== Light Band 1: Direct Interview with Dr. Yi So-yeon ===== -->
+        <section class="light-band light-cursor-zone" aria-labelledby="interview-heading">
+            <div class="interview-spread">
+                <div class="interview-portrait">
+                    <img src="/img/projects/project img/1. Nezhnost/nezhnost_interview_yi.webp" alt="이소연 박사 (Dr. Yi So-yeon)" loading="lazy">
+                </div>
+                <div class="interview-quote">
+                    <div id="interview-heading" class="interview-kicker">Direct Interview · Dr. Yi So-yeon</div>
+                    <blockquote class="interview-quote-kr">
+                        “분명히 엔터테인먼트를 위한 물건들에 대한 수요가 늘어날 수밖에 없을 거예요.<br>
+                        이제 갈수록 그런 레저나 디자인이나 <span class="accent">UX UI</span> 이런 것들이 훨씬 더 중요해질 것 같아요.”
+                    </blockquote>
+                    <p class="interview-quote-en">
+                        “Demand for entertainment products in space will inevitably grow. Going forward, leisure, design, and UX/UI will become far more important.”
+                    </p>
+                    <p class="interview-byline">
+                        이소연 박사 · 대한민국 최초 우주 비행사 (2008 ISS)<br>
+                        Dr. Yi So-yeon · First Korean Astronaut
+                    </p>
+                </div>
+            </div>
+
+            <div class="text-narrow">
+                <p class="body-en">
+                    To design from lived orbital reality rather than speculation, we contacted Dr. Yi So-yeon directly and interviewed her about crew mental health, life aboard the ISS, and the physical limits of microgravity hardware.
+                </p>
+                <p class="body-kr">
+                    막연한 추측이 아닌 실제 우주 정거장의 삶을 근거로 설계하기 위해, 대한민국 최초의 우주 비행사 이소연 박사님께 직접 연락드려 심층 인터뷰를 진행했습니다.
+                </p>
+            </div>
+
+            <div class="text-split">
+                <div class="text-split-title">
+                    <h2 class="heading"><span class="accent">01.</span> Work &amp; Rest</h2>
+                    <div class="sub-heading">일과 휴식의 분리</div>
+                </div>
+                <div class="text-block">
+                    <p class="body-en">
+                        Major agencies run dedicated well-being teams; astronauts claim personal cabins or favorite window corners to separate intense duties from music-filled decompression.
+                    </p>
+                    <p class="body-kr">
+                        미국·러시아·유럽 우주청은 전담 웰빙 부서를 둘 만큼 휴식을 중시하며, 비행사들은 각자의 코너에서 음악을 들으며 고립 스트레스를 해소하고 업무 효율을 유지합니다.
+                    </p>
+                </div>
+            </div>
+
+            <div class="text-split">
+                <div class="text-split-title">
+                    <h2 class="heading"><span class="accent">02.</span> Zero Weight, Full Mass</h2>
+                    <div class="sub-heading">무게는 없어도 질량은 그대로 (F = ma)</div>
+                </div>
+                <div class="text-block">
+                    <p class="body-en">
+                        Weightlessness does not erase mass. A floating object drifting into a wall or crew member still hits with full kinetic momentum, making sharp corners dangerous.
+                    </p>
+                    <p class="body-kr">
+                        무중력에서도 질량은 사라지지 않아, 둥둥 떠다니다 부딪히면 큰 충격과 부상으로 이어질 수 있으므로 날카로운 모서리를 없애야 했습니다.
+                    </p>
+                </div>
+            </div>
+
+            <div class="text-split">
+                <div class="text-split-title">
+                    <h2 class="heading"><span class="accent">03.</span> Alarms &amp; Materials</h2>
+                    <div class="sub-heading">알람 청취 · 아웃개싱 · 무선 간섭</div>
+                </div>
+                <div class="text-block">
+                    <p class="body-en">
+                        Complete noise isolation hides emergency alarms, while plastics risk toxic outgassing, fabrics shed floating dust, and wireless RF signals interfere with station instruments.
+                    </p>
+                    <p class="body-kr">
+                        비상 알람이 들려야 하기에 완전 차음은 위험하며, 유해가스(아웃개싱)·부유 먼지·블루투스 무선 간섭을 막는 금속 기반 설계가 필수입니다.
+                    </p>
+                </div>
+            </div>
+
+            <div class="text-split">
+                <div class="text-split-title">
+                    <h2 class="heading"><span class="accent">04.</span> Mechanical &amp; 360°</h2>
+                    <div class="sub-heading">물리 백업 스위치와 상하 방향 상실</div>
+                </div>
+                <div class="text-block">
+                    <p class="body-en">
+                        Touchscreens have no fallback when electrical signals drop, and working upside down for 30 minutes blurs Earth-bound up and down cues.
+                    </p>
+                    <p class="body-kr">
+                        신호 오류 시 대안이 없는 터치 대신 물리 스위치를 남겨야 하며, 30분만 거꾸로 작업해도 위아래 감각을 잃기 때문에 어느 방향에서도 읽히는 UI가 필요합니다.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Problem Definition & Product Intro (Dark) ===== -->
+        <section class="title-block">
+            <div class="vertical-line"></div>
+            <div class="label">The Problem.</div>
+            <div class="horizontal-line"></div>
+            <h2 class="quote">
+                <span class="quote-mark">“</span>There is <span class="accent">no speaker</span><br>
+                built for space.<span class="quote-mark">”</span>
+            </h2>
+        </section>
+
+        <div class="text-narrow">
+            <p class="body-en">
+                Until now, astronauts brought consumer speakers made for Earth—objects shaped for tabletop gravity and a fixed upright face. In a weightless station with no floor or ceiling, those assumptions fail immediately.
+            </p>
+            <p class="body-kr">
+                지금까지 우주 정거장에서 음악을 들으려면 지구에서 쓰던 스피커를 그대로 가져가야 했습니다. 중력과 고정된 바닥을 전제한 지구용 폼팩터로는 무중력 UX를 온전히 담아낼 수 없었습니다.
+            </p>
+        </div>
+
+        <section class="definition-section">
+            <div class="def-left">
+                <span class="def-lang">ISS Daily Leisure Speaker</span>
+                <h2 class="def-title">Nezhnost</h2>
+                <p class="def-meaning">449.5 × 449.5 × 29.4 mm</p>
+            </div>
+            <div class="def-divider"></div>
+            <div class="def-right">
+                <p class="slogan-sub">Bring Music to</p>
+                <h2 class="slogan-main">“New Heights”</h2>
+            </div>
+        </section>
+
+        <div class="media">
+            <!-- Replace with: <img src="/img/projects/project img/1. Nezhnost/nezhnost 4.webp" alt="Nezhnost 알루미늄 프레임 각인 및 티타늄 카라비너 디테일" loading="lazy"> -->
+            <div class="media-slot">
+                <p class="media-slot-caption">nezhnost 4.webp — Titanium Carabiner &amp; Engraved Frame Detail</p>
+            </div>
+        </div>
+
+        <!-- ===== Light Band 2: Form Factor, Scale & Specs ===== -->
+        <section class="light-band light-cursor-zone">
+            <div class="split">
+                <div class="split-media">
+                    <img src="/img/projects/Thumbnail/project_1.webp" alt="Nezhnost Anodized Black 및 Brushed Silver 듀얼 컬러 원형 링 스피커" loading="lazy">
+                </div>
+                <div class="split-text">
+                    <h2 class="heading">Circular Ring<br>Form Factor</h2>
+                    <div class="sub-heading">무중력을 위한 원형 링과 티타늄 카라비너</div>
+                    <p class="body-en">
+                        An open ring lets astronauts slip the speaker over an arm or clip its integrated titanium carabiner onto ISS handrails, keeping both hands free. Removing sharp corners mitigates F = ma collision hazards, while radial symmetry invites access from any 360° angle.
+                    </p>
+                    <p class="body-kr">
+                        열린 원형 링은 팔에 걸거나 일체형 티타늄 카라비너로 정거장 핸드레일에 바로 고정해 두 손을 자유롭게 유지합니다. 각진 모서리를 없애 부유 충돌 위험을 줄이고, 어느 각도에서 접근해도 동일하게 쥘 수 있습니다.
+                    </p>
+                </div>
+            </div>
+
+            <div class="media">
+                <!-- Replace with: <img src="/img/projects/project img/1. Nezhnost/nezhnost 5.webp" alt="Nezhnost 정면·측면 치수 도면 및 내부 음향 분해도" class="narrow" loading="lazy"> -->
+                <div class="media-slot narrow">
+                    <p class="media-slot-caption">nezhnost 5.webp — Orthographic Scale Drawing &amp; Exploded Acoustics (449.5 × 449.5 × 29.4 mm)</p>
+                </div>
+            </div>
+
+            <div class="stats-text-container">
+                <div class="stats-text-item">
+                    <h3 class="stats-title">CMF</h3>
+                    <p class="stats-sub">Aluminium alloy frame · Titanium carabiner rivet, rod &amp; stopper<br>Anodized Black &amp; Brushed Silver</p>
+                    <p class="stats-source">저아웃개싱 알루미늄 합금 &amp; 티타늄</p>
+                </div>
+                <div class="stats-text-item">
+                    <h3 class="stats-title">Acoustics</h3>
+                    <p class="stats-sub">Ferrofluid-cooled neodymium tweeter · Long-throw neodymium woofer · 2 × 38 W Class D</p>
+                    <p class="stats-source">고효율 네오디뮴 드라이버 &amp; Class D 앰프</p>
+                </div>
+                <div class="stats-text-item">
+                    <h3 class="stats-title">Display</h3>
+                    <p class="stats-sub">410 × 43 curved perimeter LCD panel wrapped along the inner arc</p>
+                    <p class="stats-source">곡면 링 내경 LCD 디스플레이</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Interaction: PUI, OSTPV & 360° Microgravity UI ===== -->
+        <section class="title-block">
+            <div class="vertical-line"></div>
+            <div class="label">The Experience.</div>
+            <div class="horizontal-line"></div>
+        </section>
+
+        <div class="text-split">
+            <div class="text-split-title">
+                <h2 class="heading">Tactile PUI</h2>
+                <div class="sub-heading">물리 버튼과 촉각 단차</div>
+            </div>
+            <div class="text-block">
+                <p class="body-en">
+                    Honoring Dr. Yi's insistence on mechanical reliability, an 89 mm palm-wide power and stop bar sits recessed into the outer arc—preventing accidental floating bumps while silencing playback instantly when an alarm sounds (○ play/pause/record · ○○ next · ○○○ previous · ○——○ power). Stepped − and + volume contours let crew distinguish controls purely by touch.
+                </p>
+                <p class="body-kr">
+                    이소연 박사님의 물리 스위치 조언을 반영해 곡면 안쪽에 음각 배치한 89mm 전원 버튼은 부유 중 오입력을 막으면서도 비상 시 손바닥으로 즉시 재생을 멈출 수 있습니다. 단차가 다른 − / + 볼륨 형상 덕분에 위아래가 바뀌어도 손끝 감각만으로 조작할 수 있습니다.
+                </p>
+            </div>
+        </div>
+
+        <div class="media">
+            <!-- Replace with: <img src="/img/projects/project img/1. Nezhnost/nezhnost 6.webp" alt="89mm 전원 버튼 및 촉각 단차 볼륨 버튼 디테일" class="narrow" loading="lazy"> -->
+            <div class="media-slot narrow">
+                <p class="media-slot-caption">nezhnost 6.webp — 89 mm Power Bar &amp; Stepped Volume Contour</p>
+            </div>
+        </div>
+
+        <div class="text-split">
+            <div class="text-split-title">
+                <h2 class="heading">OSTPV Sync &amp;<br>360° Interface</h2>
+                <div class="sub-heading">일정 연동 추천 · 음성 기록 · 360° UI</div>
+            </div>
+            <div class="text-block">
+                <p class="body-en">
+                    Wired to NASA's On-Board Short Term Plan Viewer (OSTPV), Nezhnost suggests music for Freetime, Exercise, and Meal-time blocks using records from ISS crews, families, and domain experts. A dual-reel voice recorder stamps thoughts with orbital GMT+0 sunrise cycles, while the circular interface stays identical even when flipped upside down.
+                </p>
+                <p class="body-kr">
+                    ISS 승무원 일정표(OSTPV)와 연동해 자유시간·운동·식사 시간마다 동료 비행사와 가족, 전문가가 고른 음악을 제안합니다. 필기가 번거로운 무중력에서는 릴 테이프 UI로 즉시 음성을 남기며, 하루 16번의 일출·일몰 주기와 함께 기기가 180° 뒤집혀도 동일한 UI 가독성을 유지합니다.
+                </p>
+            </div>
+        </div>
+
+        <div class="media">
+            <!-- Replace with: <img src="/img/projects/project img/1. Nezhnost/nezhnost 7.webp" alt="곡면 디스플레이 UI, OSTPV 연동, 음성 녹음 및 360도 반전 화면" loading="lazy"> -->
+            <div class="media-slot">
+                <p class="media-slot-caption">nezhnost 7.webp — Curved UI States, OSTPV Sync &amp; 360° Flip</p>
+            </div>
+        </div>
+
+        <!-- ===== Life in the ISS & 1:1 Prototype ===== -->
+        <div class="text-split">
+            <div class="text-split-title">
+                <h2 class="heading">Life in the ISS</h2>
+                <div class="sub-heading">우주 정거장의 일상 시나리오</div>
+            </div>
+            <div class="text-block">
+                <p class="body-en">
+                    From solitary decompression in phone-booth cabins and Cupola window corners to hands-free handrail mounting during daily treadmill exercise and Friday dinners sharing home music across nationalities, Nezhnost stays close through every orbital routine.
+                </p>
+                <p class="body-kr">
+                    개인 캐빈과 큐폴라 창가에서의 홀로 휴식, 핸드레일에 걸어 두고 함께하는 트레드밀 운동, 다국적 대원들이 각 나라 음악을 나누는 금요일 저녁 식사까지 우주 정거장의 하루를 함께합니다.
+                </p>
+                <p class="pull-quote-kr">
+                    “한국 음식 같이 먹는 날은 한국 노래도 듣고… 그냥 서로 좋아하는 노래 듣고 부르면서 즐기는 건 지상이랑 무중력인 것 빼고는 다 같아요.”
+                    <span class="pull-quote-by">— 이소연 박사 인터뷰 중</span>
+                </p>
+            </div>
+        </div>
+
+        <div class="media">
+            <!-- Replace with: <img src="/img/projects/project img/1. Nezhnost/nezhnost 8.webp" alt="ISS 캐빈, 트레드밀 운동, 공동 식사 일상 시나리오" loading="lazy"> -->
+            <div class="media-slot">
+                <p class="media-slot-caption">nezhnost 8.webp — ISS Daily Scenarios (Cabin, Treadmill &amp; Crew Dinner)</p>
+            </div>
+        </div>
+
+        <div class="text-split">
+            <div class="text-split-title">
+                <h2 class="heading">1:1 Physical<br>Prototype</h2>
+                <div class="sub-heading">실물 크기 목업 제작과 시각화</div>
+            </div>
+            <div class="text-block">
+                <p class="body-en">
+                    Beyond digital renders, I personally built the full-scale 449.5 × 449.5 × 29.4 mm non-working physical prototype from our team's CAD—modifying and splitting the geometry for multi-part 3D printing, sanding and finishing seams, painting metallic coats, photographing the mockup in studio lighting, and producing all presentation graphics.
+                </p>
+                <p class="body-kr">
+                    두 팀원의 형태 스케치와 3D 모델링을 바탕으로, 본인은 449.5 × 449.5 × 29.4 mm 실물 스케일의 비작동 목업 제작 전 과정을 전담했습니다. 3D 프린팅을 위한 모델 수정·분할, 출력, 퍼티·샌딩 후가공, 도색, 실물 촬영과 전체 발표·시각 자료 제작을 모두 수행했습니다.
+                </p>
+            </div>
+        </div>
+
+        <div class="media">
+            <!-- Replace with: <img src="/img/projects/project img/1. Nezhnost/nezhnost 9.webp" alt="1:1 실물 크기 비작동 프로토타입 제작 과정 및 스튜디오 촬영본" loading="lazy"> -->
+            <div class="media-slot">
+                <p class="media-slot-caption">nezhnost 9.webp — 1:1 Prototype Fabrication &amp; Studio Photography</p>
+            </div>
+        </div>
+
+        <section class="mission-section">
+            <p class="mission-text-en">
+                Music is needed everywhere.<br>
+                Even at <span class="accent">408 km</span> and <span class="accent">28,000 km/h.</span>
+            </p>
+            <p class="mission-text-kr">
+                음악은 어디에나 필요합니다. 고도 408km, 시속 28,000km로 날아갈 때조차도요.
+            </p>
+        </section>
+
+        <!-- ===== Credits & Next Project ===== -->
+        <section class="credit-section">
             <div class="credit-grid">
                 <div class="credit-label">Project</div>
                 <div class="credit-content">
-                    Personal / Team<br>
-                    YYYY.MM - YYYY.MM
+                    Hongik University Industrial Design · Product Form-Factor Studio 2024-1<br>
+                    2024.03 – 2024.06
                 </div>
             </div>
             <div class="credit-grid">
-                <div class="credit-label">Role</div>
-                <div class="credit-content">Your Name</div>
+                <div class="credit-label">Team</div>
+                <div class="credit-content">
+                    양진우 (Jinoo Yang) — Product Form Sketching · 3D Modeling<br>
+                    이재윤 (Jaeyoon Lee) — Product Form Sketching · 3D Modeling<br>
+                    최은준 (Eun Jun Choi) — 1:1 Physical Prototype (CAD Modification &amp; Splitting, 3D Printing, Post-Processing, Painting, Photography) · Presentation &amp; Visualizing
+                </div>
             </div>
-        </div>
+            <div class="credit-grid">
+                <div class="credit-label">Recognition</div>
+                <div class="credit-content">
+                    대한민국 디자인전람회 출품 · 동학년 과제 수석 (Korea Design Exhibition Entry · Top Sophomore Studio Project)
+                </div>
+            </div>
+            <div class="credit-grid">
+                <div class="credit-label">Special Thanks</div>
+                <div class="credit-content">
+                    이 프로젝트를 가능케 해준 팀원들과 교수님, 그리고 인터뷰를 허락해주시고 많은 인사이트를 주신 이소연 박사님께 감사드립니다.
+                </div>
+            </div>
+        </section>
 
         <div class="next-project" data-href="/projects/invasion" style="--next-bg: url('/img/projects/Thumbnail/project_2.webp');">
             <div class="next-label">Next Project</div>
             <div class="next-title">Invasion &rarr;</div>
         </div>
-
     </main>
 
-    <script src="https://cdn.knightlab.com/libs/juxtapose/latest/js/juxtapose.min.js"></script>
     <script src="/static/js/page_effect.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var lightBands = document.querySelectorAll('.light-band');
+            var lastX = -1000, lastY = -1000;
 
+            function syncCursorMode(x, y) {
+                if (x < 0 || y < 0) return;
+                var inLight = false;
+                for (var i = 0; i < lightBands.length; i++) {
+                    var r = lightBands[i].getBoundingClientRect();
+                    if (y >= r.top + 80 && y <= r.bottom - 80 && x >= r.left && x <= r.right) {
+                        inLight = true;
+                        break;
+                    }
+                }
+                window.cursorColorMode = inLight ? 'black' : 'white';
+            }
+
+            window.addEventListener('mousemove', function(e) {
+                lastX = e.clientX;
+                lastY = e.clientY;
+                syncCursorMode(lastX, lastY);
+            }, { passive: true });
+
+            window.addEventListener('scroll', function() {
+                syncCursorMode(lastX, lastY);
+            }, { passive: true });
+        });
+    </script>
 </body>
 </html>
